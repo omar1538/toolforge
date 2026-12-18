@@ -1,0 +1,91 @@
+{
+  "fixture_id": "plant_b",
+  "seed": 11,
+  "now": "2026-05-04T14:00:00Z",
+  "machines": [
+    {
+      "machine_id": "M42", "type": "air compressor", "line": "L1", "status": "running",
+      "config": {"fan_speed_pct": 70, "max_temperature_c": 90},
+      "config_limits": {"fan_speed_pct": [20, 100], "max_temperature_c": [60, 95]},
+      "thresholds": {
+        "temperature_c": {"warning": 80, "critical": 95},
+        "pressure_bar": {"warning": 9.5, "critical": 11.0}
+      }
+    },
+    {
+      "machine_id": "M8", "type": "hydraulic press", "line": "L4", "status": "running",
+      "config": {"max_pressure_bar": 180},
+      "config_limits": {"max_pressure_bar": [100, 200]},
+      "thresholds": {
+        "temperature_c": {"warning": 65, "critical": 80},
+        "pressure_bar": {"warning": 190, "critical": 205}
+      }
+    },
+    {
+      "machine_id": "M21", "type": "centrifugal pump", "line": "L2", "status": "running",
+      "config": {"speed_rpm": 2900},
+      "config_limits": {"speed_rpm": [1000, 3200]},
+      "thresholds": {
+        "temperature_c": {"warning": 75, "critical": 90},
+        "pressure_bar": {"warning": 6.0, "critical": 7.5}
+      }
+    },
+    {
+      "machine_id": "M22", "type": "centrifugal pump", "line": "L2", "status": "running",
+      "config": {"speed_rpm": 2900},
+      "config_limits": {"speed_rpm": [1000, 3200]},
+      "thresholds": {
+        "temperature_c": {"warning": 75, "critical": 90},
+        "pressure_bar": {"warning": 6.0, "critical": 7.5}
+      }
+    },
+    {
+      "machine_id": "M5", "type": "exhaust fan", "line": "L1", "status": "running",
+      "config": {"fan_speed_pct": 50, "max_temperature_c": 85},
+      "config_limits": {"fan_speed_pct": [10, 100], "max_temperature_c": [60, 95]},
+      "thresholds": {
+        "temperature_c": {"warning": 70, "critical": 85},
+        "vibration_mm_s": {"warning": 4.5, "critical": 7.1}
+      }
+    }
+  ],
+  "sensor_profiles": {
+    "M42": {
+      "temperature_c": {"base": 70.0, "noise": 1.2},
+      "pressure_bar": {"base": 8.0, "noise": 0.2}
+    },
+    "M8": {
+      "temperature_c": {"base": 58.0, "noise": 1.0, "ramp": {"start_hours_ago": 30, "delta": 12.0}},
+      "pressure_bar": {"base": 165.0, "noise": 2.0}
+    },
+    "M21": {
+      "temperature_c": {"base": 56.0, "noise": 1.0},
+      "pressure_bar": {"base": 4.0, "noise": 0.2, "spikes": [{"hours_ago": 5, "value": 8.2}, {"hours_ago": 4, "value": 6.8}]}
+    },
+    "M22": {
+      "temperature_c": {"base": 55.0, "noise": 1.0},
+      "pressure_bar": {"base": 4.1, "noise": 0.2}
+    },
+    "M5": {
+      "temperature_c": {"base": 45.0, "noise": 1.0},
+      "vibration_mm_s": {"base": 2.0, "noise": 0.2}
+    }
+  },
+  "alarms": [
+    {"alarm_id": "A-9120", "machine_id": "M21", "timestamp": "2026-05-04T09:00:00Z", "code": "PRESSURE_HIGH", "severity": "critical"},
+    {"alarm_id": "A-9104", "machine_id": "M8", "timestamp": "2026-05-04T02:10:00Z", "code": "OIL_TEMP_HIGH", "severity": "warning"}
+  ],
+  "maintenance_history": [
+    {"record_id": "MR-402", "machine_id": "M42", "date": "2026-04-10", "action": "Replaced intake air filter", "technician_id": "TECH-11"},
+    {"record_id": "MR-399", "machine_id": "M8", "date": "2026-03-28", "action": "Hydraulic oil change", "technician_id": "TECH-12"},
+    {"record_id": "MR-405", "machine_id": "M21", "date": "2026-04-22", "action": "Impeller inspection, no defects", "technician_id": "TECH-12"}
+  ],
+  "tickets": [
+    {"ticket_id": "T-0995", "machine_id": "M8", "priority": "high", "description": "Hydraulic oil temperature rising; check cooler.", "evidence": ["alarm A-9104 OIL_TEMP_HIGH"], "status": "open", "created_at": "2026-05-04T03:00:00Z"}
+  ],
+  "inspections": [],
+  "technicians": [
+    {"technician_id": "TECH-11", "name": "J. Varga", "skills": ["thermal", "visual"], "available_dates": ["2026-05-06", "2026-05-07"]},
+    {"technician_id": "TECH-12", "name": "M. Benali", "skills": ["vibration", "electrical"], "available_dates": ["2026-05-05", "2026-05-08"]}
+  ]
+}

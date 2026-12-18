@@ -1,6 +1,6 @@
 # Implementation plan (Phase 0 / Phase 1)
 
-Status: proposal, 2026-12-18. Waiting for approval before Phase 1 code is written.
+Status: approved 2026-12-18 (pilot model Qwen3-0.6B). Phase 1 implemented; see the checklist below.
 
 ## 1. Repository assessment
 
@@ -58,7 +58,7 @@ Feasibility test (Phase 0 exit gate):
 
 ## 4. Dependencies (kept small)
 
-- Phase 1: `pydantic` (tool argument models), `jsonschema`, `pytest`, `ruff`. No ML libraries yet.
+- Phase 1: `jsonschema` (tool arguments and task records), `pytest`, `ruff`. No ML libraries. (Pydantic turned out unnecessary.)
 - Phase 2+: `transformers`, `peft`, `datasets`, `accelerate` (training, run on Colab/Kaggle); `llama-cpp-python` (local inference).
 - Phase 6: `fastapi`, `uvicorn`, `prometheus-client`, Docker.
 
@@ -74,16 +74,20 @@ Feasibility test (Phase 0 exit gate):
 
 ### Phase 1: simulator and executable benchmark
 
-- [ ] `src/toolforge/simulator/`: `World`, entities, fixtures loader, `reset`, `snapshot`.
-- [ ] `src/toolforge/tools/`: 8 tools with JSON Schemas, argument validation, structured errors.
-- [ ] Fault-injection wrapper.
-- [ ] Task schema + loader; grader on final state, forbidden actions, abstention.
-- [ ] Scripted reference policies for each task family; test that each reference policy passes its tasks.
-- [ ] Agent loop with step budget, driven by a scripted "model" so it is testable without an LLM.
-- [ ] 3 fixtures, ~30 hand-written tasks across all families, first held-out split.
-- [ ] Unit tests for every tool, the grader and determinism (same seed ⇒ same snapshot).
+- [x] `simulator/world.py`: `World` from JSON fixture, seeded hourly sensor series, `reset`, `snapshot`, state diffs.
+- [x] `tools/catalog.py`: 8 tools with closed JSON Schemas and structured domain errors.
+- [x] `tools/toolsets.py`: canonical and `renamed_v1` tool sets (tool and argument renaming).
+- [x] `tools/executor.py`: validation, name mapping, fault injection, call log.
+- [x] `data_validation/task_schema.py` + `evaluation/tasks.py`: task schema and loader.
+- [x] `evaluation/grader.py`: final state, required/forbidden calls, duplicates, step budget.
+- [x] `trace_generation/reference.py`: scripted reference policy per template.
+- [x] `agent_runtime/loop.py`: agent loop with step budget, `Policy` protocol.
+- [x] 3 fixtures, 38 hand-written tasks (21 train / 4 val / 13 test), frozen with hashes.
+- [x] Tests: tools, faults, determinism, negative policies, split hygiene, reference solvability.
 
-Exit gate: tasks run and score deterministically with no LLM involved.
+Details and limitations: [evaluation_protocol.md](evaluation_protocol.md).
+
+Exit gate: tasks run and score deterministically with no LLM involved. **Met**: 38/38 tasks pass with the reference policy, episodes are identical across runs, and the negative-policy tests fail as intended.
 
 ## 6. Risks specific to this plan
 

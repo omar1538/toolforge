@@ -6,12 +6,12 @@ All tools act on a **simulated** plant: synthetic machines, sensor readings, mai
 
 ## Status
 
-Phase 0 (prior work and feasibility). No experiments have been run yet, so there are no results to report.
+Phase 1 done: the simulator and benchmark v0 run and score deterministically without any model. No model has been evaluated yet, so there are no results to report.
 
 | Phase | What | State |
 |---|---|---|
-| 0 | Prior work, model feasibility | in progress |
-| 1 | Deterministic simulator + executable benchmark | planned |
+| 0 | Prior work, model feasibility | in progress (feasibility test pending) |
+| 1 | Deterministic simulator + executable benchmark | done (v0, 38 tasks) |
 | 2 | Base and prompted-model baselines | planned |
 | 3 | Dataset generation and validation | planned |
 | 4 | LoRA fine-tuning | planned |
@@ -24,6 +24,7 @@ Phase 0 (prior work and feasibility). No experiments have been run yet, so there
 - [Project specification](docs/project_spec.md)
 - [Prior work and positioning](docs/prior_work.md)
 - [Phase 0/1 plan](docs/plan.md)
+- [Evaluation protocol](docs/evaluation_protocol.md)
 - [Experiment log](docs/experiment_log.md)
 
 ## Setup
@@ -35,6 +36,7 @@ python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest
+python scripts/run_reference.py   # runs every benchmark task with the scripted reference agent
 ```
 
 ## Layout

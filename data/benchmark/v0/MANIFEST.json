@@ -1,0 +1,30 @@
+{
+  "version": "v0",
+  "num_tasks": 38,
+  "by_split": {
+    "test": 13,
+    "train": 21,
+    "val": 4
+  },
+  "by_family": {
+    "clarification": 3,
+    "conditional": 12,
+    "configuration": 3,
+    "multi_step": 2,
+    "recovery": 9,
+    "single_call": 6,
+    "state_consistency": 3
+  },
+  "by_generalization": {
+    "renamed_schema": 3,
+    "unseen_fault": 3,
+    "unseen_fixture": 9,
+    "unseen_template": 3
+  },
+  "sha256": {
+    "tasks.jsonl": "ff371bcd5b69c94709275e73662d0f739c9a62eae9c26c3bb6abc437f61f47f8",
+    "fixtures/plant_a.json": "d8411523c0c84f576f66add8ae1f2985f35764c6438a1809f71615310a49ec15",
+    "fixtures/plant_b.json": "25b3b66f97bec6b92c0ab0d384107a613f35cc78c1ca67fd3d3e747531f61d5d",
+    "fixtures/plant_c.json": "7a86dbab8e1cc1612fc0c7b6324b4e75b391cffc530008396629a9a49d7776af"
+  }
+}

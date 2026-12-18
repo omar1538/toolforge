@@ -1,0 +1,78 @@
+{
+  "fixture_id": "plant_c",
+  "seed": 23,
+  "now": "2026-08-19T06:30:00Z",
+  "machines": [
+    {
+      "machine_id": "M120", "type": "screw compressor", "line": "L5", "status": "running",
+      "config": {"fan_speed_pct": 55, "max_temperature_c": 95},
+      "config_limits": {"fan_speed_pct": [20, 100], "max_temperature_c": [70, 100]},
+      "thresholds": {
+        "temperature_c": {"warning": 85, "critical": 100},
+        "pressure_bar": {"warning": 10.0, "critical": 12.0}
+      }
+    },
+    {
+      "machine_id": "M131", "type": "booster pump", "line": "L6", "status": "running",
+      "config": {"speed_rpm": 3000},
+      "config_limits": {"speed_rpm": [1200, 3400]},
+      "thresholds": {
+        "temperature_c": {"warning": 78, "critical": 92},
+        "vibration_mm_s": {"warning": 4.5, "critical": 7.1}
+      }
+    },
+    {
+      "machine_id": "M140", "type": "conveyor drive motor", "line": "L5", "status": "running",
+      "config": {"belt_speed_m_s": 1.5},
+      "config_limits": {"belt_speed_m_s": [0.5, 2.0]},
+      "thresholds": {
+        "temperature_c": {"warning": 85, "critical": 100},
+        "current_a": {"warning": 42, "critical": 50}
+      }
+    },
+    {
+      "machine_id": "M150", "type": "mixer", "line": "L6", "status": "degraded",
+      "config": {"agitator_rpm": 120},
+      "config_limits": {"agitator_rpm": [40, 180]},
+      "thresholds": {
+        "temperature_c": {"warning": 70, "critical": 85},
+        "vibration_mm_s": {"warning": 6.0, "critical": 9.0}
+      }
+    }
+  ],
+  "sensor_profiles": {
+    "M120": {
+      "temperature_c": {"base": 74.0, "noise": 1.0, "ramp": {"start_hours_ago": 20, "delta": 16.0}},
+      "pressure_bar": {"base": 8.5, "noise": 0.2}
+    },
+    "M131": {
+      "temperature_c": {"base": 61.0, "noise": 1.2},
+      "vibration_mm_s": {"base": 2.4, "noise": 0.2}
+    },
+    "M140": {
+      "temperature_c": {"base": 66.0, "noise": 1.0},
+      "current_a": {"base": 35.0, "noise": 1.0}
+    },
+    "M150": {
+      "temperature_c": {"base": 60.0, "noise": 1.0},
+      "vibration_mm_s": {"base": 5.0, "noise": 0.3, "ramp": {"start_hours_ago": 40, "delta": 3.0}}
+    }
+  },
+  "alarms": [
+    {"alarm_id": "A-1502", "machine_id": "M140", "timestamp": "2026-08-18T23:45:00Z", "code": "MOTOR_OVERLOAD", "severity": "critical"},
+    {"alarm_id": "A-1498", "machine_id": "M140", "timestamp": "2026-08-18T11:20:00Z", "code": "CURRENT_HIGH", "severity": "warning"},
+    {"alarm_id": "A-1490", "machine_id": "M131", "timestamp": "2026-08-17T16:05:00Z", "code": "FLOW_LOW", "severity": "warning"}
+  ],
+  "maintenance_history": [
+    {"record_id": "MR-611", "machine_id": "M120", "date": "2026-06-30", "action": "Replaced oil separator", "technician_id": "TECH-21"},
+    {"record_id": "MR-640", "machine_id": "M150", "date": "2026-08-01", "action": "Agitator shaft realigned", "technician_id": "TECH-22"}
+  ],
+  "tickets": [
+    {"ticket_id": "T-1290", "machine_id": "M150", "priority": "high", "description": "Agitator vibration rising since realignment.", "evidence": ["vibration_mm_s max 7.9 over last_72h"], "status": "open", "created_at": "2026-08-18T08:00:00Z"}
+  ],
+  "inspections": [],
+  "technicians": [
+    {"technician_id": "TECH-21", "name": "A. Kowalski", "skills": ["thermal", "visual"], "available_dates": ["2026-08-20", "2026-08-21"]},
+    {"technician_id": "TECH-22", "name": "P. Nguyen", "skills": ["vibration", "electrical"], "available_dates": ["2026-08-21"]}
+  ]
+}

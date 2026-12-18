@@ -1,0 +1,101 @@
+{
+  "fixture_id": "plant_a",
+  "seed": 7,
+  "now": "2026-03-10T08:00:00Z",
+  "machines": [
+    {
+      "machine_id": "M42", "type": "air compressor", "line": "L1", "status": "running",
+      "config": {"fan_speed_pct": 60, "max_temperature_c": 90},
+      "config_limits": {"fan_speed_pct": [20, 100], "max_temperature_c": [60, 95]},
+      "thresholds": {
+        "temperature_c": {"warning": 80, "critical": 95},
+        "vibration_mm_s": {"warning": 7.1, "critical": 11.0},
+        "pressure_bar": {"warning": 9.5, "critical": 11.0}
+      }
+    },
+    {
+      "machine_id": "M17", "type": "centrifugal pump", "line": "L2", "status": "running",
+      "config": {"speed_rpm": 2900},
+      "config_limits": {"speed_rpm": [1000, 3200]},
+      "thresholds": {
+        "temperature_c": {"warning": 75, "critical": 90},
+        "vibration_mm_s": {"warning": 4.5, "critical": 7.1},
+        "pressure_bar": {"warning": 6.0, "critical": 7.5}
+      }
+    },
+    {
+      "machine_id": "M12", "type": "centrifugal pump", "line": "L2", "status": "running",
+      "config": {"speed_rpm": 2800},
+      "config_limits": {"speed_rpm": [1000, 3200]},
+      "thresholds": {
+        "temperature_c": {"warning": 75, "critical": 90},
+        "pressure_bar": {"warning": 6.0, "critical": 7.5}
+      }
+    },
+    {
+      "machine_id": "M7", "type": "conveyor drive motor", "line": "L1", "status": "degraded",
+      "config": {"belt_speed_m_s": 1.2},
+      "config_limits": {"belt_speed_m_s": [0.5, 2.0]},
+      "thresholds": {
+        "temperature_c": {"warning": 85, "critical": 100},
+        "vibration_mm_s": {"warning": 7.1, "critical": 11.0}
+      }
+    },
+    {
+      "machine_id": "M3", "type": "dosing pump", "line": "L3", "status": "running",
+      "config": {"stroke_rate_spm": 40},
+      "config_limits": {"stroke_rate_spm": [10, 60]},
+      "thresholds": {
+        "temperature_c": {"warning": 70, "critical": 85},
+        "pressure_bar": {"warning": 8.0, "critical": 10.0}
+      }
+    }
+  ],
+  "sensor_profiles": {
+    "M42": {
+      "temperature_c": {"base": 72.0, "noise": 1.0, "ramp": {"start_hours_ago": 36, "delta": 14.0}},
+      "vibration_mm_s": {"base": 3.2, "noise": 0.3},
+      "pressure_bar": {"base": 7.8, "noise": 0.2}
+    },
+    "M17": {
+      "temperature_c": {"base": 55.0, "noise": 1.0},
+      "vibration_mm_s": {"base": 2.1, "noise": 0.2},
+      "pressure_bar": {"base": 4.0, "noise": 0.2}
+    },
+    "M12": {
+      "temperature_c": {"base": 57.0, "noise": 1.0},
+      "pressure_bar": {"base": 4.2, "noise": 0.2}
+    },
+    "M7": {
+      "temperature_c": {"base": 60.0, "noise": 1.5},
+      "vibration_mm_s": {"base": 4.0, "noise": 0.3, "ramp": {"start_hours_ago": 48, "delta": 5.0}}
+    },
+    "M3": {
+      "temperature_c": {"base": 48.0, "noise": 1.0},
+      "pressure_bar": {"base": 6.0, "noise": 0.3}
+    }
+  },
+  "alarms": [
+    {"alarm_id": "A-7781", "machine_id": "M3", "timestamp": "2026-03-09T21:14:00Z", "code": "PRESSURE_HIGH", "severity": "critical"},
+    {"alarm_id": "A-7765", "machine_id": "M3", "timestamp": "2026-03-08T10:02:00Z", "code": "FLOW_LOW", "severity": "warning"},
+    {"alarm_id": "A-7790", "machine_id": "M42", "timestamp": "2026-03-10T05:40:00Z", "code": "TEMP_HIGH", "severity": "warning"},
+    {"alarm_id": "A-7702", "machine_id": "M17", "timestamp": "2026-02-25T13:00:00Z", "code": "SEAL_LEAK", "severity": "critical"}
+  ],
+  "maintenance_history": [
+    {"record_id": "MR-301", "machine_id": "M42", "date": "2025-12-02", "action": "Replaced intake air filter", "technician_id": "TECH-01"},
+    {"record_id": "MR-288", "machine_id": "M42", "date": "2025-09-15", "action": "Lubricated bearings", "technician_id": "TECH-02"},
+    {"record_id": "MR-310", "machine_id": "M7", "date": "2026-01-20", "action": "Adjusted belt tension", "technician_id": "TECH-03"},
+    {"record_id": "MR-315", "machine_id": "M17", "date": "2026-02-26", "action": "Replaced mechanical seal", "technician_id": "TECH-02"}
+  ],
+  "tickets": [
+    {"ticket_id": "T-0987", "machine_id": "M17", "priority": "high", "description": "Seal leak after critical alarm A-7702.", "evidence": ["alarm A-7702 SEAL_LEAK"], "status": "closed", "created_at": "2026-02-25T13:30:00Z"}
+  ],
+  "inspections": [
+    {"inspection_id": "I-0410", "machine_id": "M7", "date": "2026-03-11", "inspection_type": "thermal", "technician_id": "TECH-02"}
+  ],
+  "technicians": [
+    {"technician_id": "TECH-01", "name": "R. Haddad", "skills": ["vibration", "visual"], "available_dates": ["2026-03-11", "2026-03-12", "2026-03-16"]},
+    {"technician_id": "TECH-02", "name": "L. Moreau", "skills": ["thermal", "electrical"], "available_dates": ["2026-03-11", "2026-03-13"]},
+    {"technician_id": "TECH-03", "name": "S. Okafor", "skills": ["vibration", "electrical"], "available_dates": ["2026-03-13"]}
+  ]
+}
